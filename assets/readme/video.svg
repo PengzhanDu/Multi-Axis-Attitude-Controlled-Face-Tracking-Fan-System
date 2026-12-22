@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="26" viewBox="0 0 115 26" role="img" aria-label="DVI 720p60">
+  <rect width="115" height="26" rx="5" fill="#263748"/>
+  <path d="M45 0h65q5 0 5 5v16q0 5-5 5h-65Z" fill="#086d5c"/>
+  <g fill="white" text-anchor="middle" font-size="13" font-family="Verdana, Arial, sans-serif">
+    <text x="22.5" y="18">DVI</text><text x="80" y="18">720p60</text>
+  </g>
+</svg>

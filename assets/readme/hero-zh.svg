@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">FPGA 人脸跟随风扇</title>
+  <desc id="desc">二值图定位、双路 PWM 控制与风扇示意图。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".4">
+      <stop stop-color="#081728"/><stop offset="1" stop-color="#0b3040"/>
+    </linearGradient>
+    <linearGradient id="blade" x2="1" y2="1">
+      <stop stop-color="#9effeb"/><stop offset="1" stop-color="#20a6b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+  <path d="M624 10v340 M654 10v340 M684 10v340 M714 10v340 M744 10v340 M774 10v340 M804 10v340 M834 10v340 M864 10v340 M894 10v340 M924 10v340 M954 10v340 M984 10v340 M1014 10v340 M1044 10v340 M1074 10v340 M1104 10v340 M1134 10v340 M1164 10v340 M1194 10v340 M1224 10v340 M615 30h650 M615 60h650 M615 90h650 M615 120h650 M615 150h650 M615 180h650 M615 210h650 M615 240h650 M615 270h650 M615 300h650 M615 330h650" stroke="#87efff" stroke-opacity=".065"/>
+  <g font-family="Microsoft YaHei, Segoe UI, Noto Sans CJK SC, sans-serif">
+    <g fill="#61e8cf">
+      <path d="M56 73h9V53h15v20h15V53h15v20h9" stroke="#61e8cf" stroke-width="3" fill="none"/>
+      <text x="139" y="71" font-size="21" letter-spacing="3" font-weight="600">TANG MEGA 60K</text>
+    </g>
+    <text x="51" y="160" font-size="58" font-weight="700" fill="#f3faff">FPGA 人脸跟随风扇</text>
+    <text x="56" y="214" font-size="26" fill="#b9d4e6">视觉跟随    /    双轴姿态控制    /    蓝牙遥控</text>
+    <path d="M56 252h510" stroke="#315065"/>
+    <g transform="translate(57 278)" fill="none" stroke="#ffd17d" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M5 1h18v7a9 9 0 0 1-18 0ZM5 4H0q0 9 7 9M23 4h5q0 9-7 9M14 17v6m-8 2h16"/>
+    </g>
+    <text x="99" y="299" font-size="20" font-weight="600" fill="#ffd17d">2025 全国嵌入式大赛  ·  FPGA 赛道全国一等奖</text>
+  </g>
+  <g transform="translate(645 105)">
+    <rect width="174" height="150" rx="10" fill="#061321" stroke="#6595ab" stroke-width="2"/>
+    <path d="M22 39V23h16M136 23h16v16M22 111v16h16M136 127h16v-16" stroke="#76a3b8" stroke-width="2" fill="none"/>
+    <path d="M68 40h10v-6h20v6h10v8h6v16h4v19h-6v12h-6v8h-8v6H76v-6h-8v-8h-6V83h-6V64h4V48h8Z" fill="#f1f7fc"/>
+    <rect x="48" y="25" width="78" height="96" stroke="#ffce5a" stroke-width="3" fill="none"/>
+    <path d="M0 74h174M87 0v150" stroke="#ff5d61" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linejoin="round">
+    <path d="M819 154h29l14-14h13v-23h15v23h47l15 14h21" stroke="#6bead1"/>
+    <path d="M819 205h29l14 14h13v-23h22v23h40l15-14h21" stroke="#79c5f8"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="17" text-anchor="middle" letter-spacing="1">
+    <text x="732" y="287" fill="#afcddd">MASK (x, y)</text>
+    <text x="899" y="103" fill="#6bead1">PWM X</text>
+    <text x="899" y="250" fill="#79c5f8">PWM Y</text>
+  </g>
+  <g transform="translate(1090 180)">
+    <circle r="125" stroke="#4b8797" fill="#0a2131" stroke-width="2"/>
+    <circle r="113" stroke="#75d8d4" fill="none" stroke-width="3"/>
+    <circle r="103" stroke="#5996a6" stroke-width="1.5" fill="none" stroke-dasharray="1.5 7.5"/>
+    <path transform="rotate(0)" d="M-13-18C-43-58-12-102 27-93C52-88 68-64 52-52C29-36 14-36 11-17Z" fill="url(#blade)"/>
+    <path transform="rotate(72)" d="M-13-18C-43-58-12-102 27-93C52-88 68-64 52-52C29-36 14-36 11-17Z" fill="url(#blade)"/>
+    <path transform="rotate(144)" d="M-13-18C-43-58-12-102 27-93C52-88 68-64 52-52C29-36 14-36 11-17Z" fill="url(#blade)"/>
+    <path transform="rotate(216)" d="M-13-18C-43-58-12-102 27-93C52-88 68-64 52-52C29-36 14-36 11-17Z" fill="url(#blade)"/>
+    <path transform="rotate(288)" d="M-13-18C-43-58-12-102 27-93C52-88 68-64 52-52C29-36 14-36 11-17Z" fill="url(#blade)"/>
+    <circle r="25" fill="#10364b" stroke="#abfff2" stroke-width="3"/>
+    <circle r="8" fill="#72e8d5"/>
+    <g stroke="#7edbdf" stroke-width="2.5" fill="none">
+      <path d="M-66-121Q0-159 66-121l-16 1m16-1-8-14M-66 121Q0 159 66 121l-16-1m16 1-8 14"/>
+    </g>
+  </g>
+</svg>
