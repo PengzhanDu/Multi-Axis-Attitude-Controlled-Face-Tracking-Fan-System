@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="44" viewBox="0 0 178 44" role="img" aria-label="Download demo">
+  <rect width="178" height="44" rx="9" fill="#0d5475"/>
+  <circle cx="25" cy="22" r="11" stroke="#87f3df" stroke-width="2" fill="none"/>
+  <path d="M22 16.5v11l9-5.5Z" fill="white"/>
+  <text x="103" y="28" fill="white" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Download demo</text>
+</svg>

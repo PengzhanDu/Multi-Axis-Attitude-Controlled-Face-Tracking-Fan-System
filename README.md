@@ -19,18 +19,21 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><img src="./assets/readme/demo-zh.svg" alt="下载演示视频 · 1080p MP4"></a>
+  &nbsp;
   <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/archive/refs/heads/main.zip"><img src="./assets/readme/download-zh.svg" alt="下载 main 分支源码 ZIP"></a>
   &nbsp;
   <a href="./src/top.v"><img src="./assets/readme/source-zh.svg" alt="查看顶层源码 top.v"></a>
 </p>
 
 <p align="center">
-  <a href="#快速上板">快速上板</a> &nbsp;·&nbsp; <a href="#控制模式">控制模式</a> &nbsp;·&nbsp; <a href="#串口指令">串口指令</a> &nbsp;·&nbsp; <a href="#硬件接线">硬件接线</a> &nbsp;·&nbsp; <a href="#调试与已知限制">调试排查</a>
+  <a href="#实机演示">实机演示</a> &nbsp;·&nbsp; <a href="#快速上板">快速上板</a> &nbsp;·&nbsp; <a href="#控制模式">控制模式</a> &nbsp;·&nbsp; <a href="#串口指令">串口指令</a> &nbsp;·&nbsp; <a href="#硬件接线">硬件接线</a> &nbsp;·&nbsp; <a href="#调试与已知限制">调试排查</a>
 </p>
 
 <details>
 <summary><strong>完整目录</strong></summary>
 
+- [实机演示](#实机演示)
 - [系统导览](#系统导览)
 - [快速上板](#快速上板)
 - [控制模式](#控制模式)
@@ -44,11 +47,30 @@
 
 </details>
 
+## 实机演示
+
+人站起或蹲下时，风扇会调整俯仰角。也可以用手机控制风向和转速，或转动腕带，让风扇跟随手腕的朝向。
+
+<p align="center">
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><img src="./assets/demo/preview.webp" width="800" alt="人脸跟随、手机蓝牙遥控和腕带姿态跟随的实机片段"></a><br>
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><strong>下载完整演示</strong></a> · 02:00 · 1080p · MP4 · 29 MB
+</p>
+
+前 64 秒介绍系统和硬件。下表按视频顺序列出三段实测，点击截图可放大。
+
+| 实机画面 | 观察重点 | 在开发板上复现 |
+| :---: | --- | --- |
+| [![人脸跟随与显示器上的定位十字](./assets/demo/tracking.jpg)](./assets/demo/tracking.jpg) | **01:04 · 人脸跟随**<br>左侧看人和风扇的相对位置，右侧看红色十字如何随人移动。黄色框标出控制死区。 | 拨到 `11`，通过[蓝牙串口](#蓝牙遥控)发送 `j`。对照 [img_box.v](./src/img_box.v) 查看定位逻辑。 |
+| [![手机方向键和风扇双轴机构](./assets/demo/bluetooth.jpg)](./assets/demo/bluetooth.jpg) | **01:24 · 蓝牙遥控**<br>对照左侧手机按键和右侧风扇，观察水平转向、俯仰和归位。 | 保持 `11`，发送 `k` 切换到手动控制。`a` 至 `d` 调整方向，`e` 归位。见 [blue.v](./src/cam_ctrl/blue.v)。 |
+| [![腕带、风扇与上位机姿态显示](./assets/demo/attitude.jpg)](./assets/demo/attitude.jpg) | **01:42 · 姿态跟随**<br>转动腕带，比较风扇朝向和电脑上飞机模型的姿态变化。 | 拨到 `01`，以 115200 baud 持续发送[姿态帧](#姿态数据帧)。[ATK.v](./src/ATK.v) 解析角度，Pitch 控制俯仰，Yaw 控制水平。 |
+
+视频展示整机。仓库提供 Tang Mega 60K 的 FPGA 工程，手机控制界面、腕带固件和电脑端姿态显示程序需另行准备。调试时也可以用串口工具发送下文的指令和测试帧。
+
 ## 系统导览
 
-风扇可以跟着画面中的人转动，也可以跟随外部传感器的俯仰和偏航角，或由手机通过蓝牙遥控。Tang Mega 60K 上的 Verilog 逻辑完成图像处理、模式选择和三路 PWM 输出。
+OV5640 采集画面，Tang Mega 60K 在 FPGA 上提取肤色区域、估计目标位置，再将坐标转换为水平和俯仰两路舵机 PWM。第三路 PWM 独立控制风扇电调。
 
-**视觉跟随适合单人、光照稳定的场景。** 系统根据肤色区域估计位置，不识别身份。手掌或近肤色背景也可能成为目标。页首为信号示意图，实际显示器输出见下表。
+**视觉跟随适合单人、光照稳定的场景。** 算法只估计目标位置，不判断身份。手掌和接近肤色的背景也可能被选为目标。
 
 ```mermaid
 flowchart TD

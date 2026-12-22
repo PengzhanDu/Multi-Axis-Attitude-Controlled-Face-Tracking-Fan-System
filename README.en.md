@@ -19,18 +19,21 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><img src="./assets/readme/demo-en.svg" alt="Download demo · 1080p MP4"></a>
+  &nbsp;
   <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/archive/refs/heads/main.zip"><img src="./assets/readme/download-en.svg" alt="Download main as ZIP"></a>
   &nbsp;
   <a href="./src/top.v"><img src="./assets/readme/source-en.svg" alt="View top.v"></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#control-modes">Control modes</a> &nbsp;·&nbsp; <a href="#serial-commands">Serial commands</a> &nbsp;·&nbsp; <a href="#hardware-connections">Hardware connections</a> &nbsp;·&nbsp; <a href="#troubleshooting-and-limitations">Troubleshooting</a>
+  <a href="#hardware-demo">Hardware demo</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#control-modes">Control modes</a> &nbsp;·&nbsp; <a href="#serial-commands">Serial commands</a> &nbsp;·&nbsp; <a href="#hardware-connections">Hardware connections</a> &nbsp;·&nbsp; <a href="#troubleshooting-and-limitations">Troubleshooting</a>
 </p>
 
 <details>
 <summary><strong>Table of contents</strong></summary>
 
+- [Hardware demo](#hardware-demo)
 - [System overview](#system-overview)
 - [Quick start](#quick-start)
 - [Control modes](#control-modes)
@@ -44,11 +47,30 @@
 
 </details>
 
+## Hardware demo
+
+The fan tilts as the person in front of it stands up or crouches. A phone can control direction and speed, and a wrist sensor can steer the fan by pitch and yaw.
+
+<p align="center">
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><img src="./assets/demo/preview.webp" width="800" alt="The prototype tracking a face, responding to Bluetooth commands and mirroring wrist movement"></a><br>
+  <a href="https://github.com/PengzhanDu/Multi-Axis-Attitude-Controlled-Face-Tracking-Fan-System/raw/refs/heads/main/assets/demo/fan-demo.mp4"><strong>Download the full demo</strong></a> · 02:00 · 1080p · MP4 · 29 MB
+</p>
+
+The first 64 seconds cover the design and hardware. Select a still below to see the full image.
+
+| Video still | What to watch | Reproduce it on the board |
+| :---: | --- | --- |
+| [![Person and DVI tracking overlay](./assets/demo/tracking.jpg)](./assets/demo/tracking.jpg) | **01:04 · Face tracking**<br>Compare the person and fan on the left with the red cross on the right. The yellow box marks the control deadband. | Set `11` and send `j` over [Bluetooth](#bluetooth-remote). See [img_box.v](./src/img_box.v) for localization. |
+| [![Phone controls and the two-axis fan](./assets/demo/bluetooth.jpg)](./assets/demo/bluetooth.jpg) | **01:24 · Bluetooth remote**<br>Watch the fan pan, tilt and return to center as the operator taps the direction controls. | Keep `11` and send `k` for manual control. Use `a` through `d` to steer and `e` to center. See [blue.v](./src/cam_ctrl/blue.v). |
+| [![Wrist sensor, fan and attitude display](./assets/demo/attitude.jpg)](./assets/demo/attitude.jpg) | **01:42 · Attitude control**<br>Compare the wrist movement with the fan direction and the aircraft model on the laptop. | Set `01` and stream [attitude frames](#attitude-frames) at 115200 baud. [ATK.v](./src/ATK.v) decodes the angles. Pitch drives tilt and yaw drives pan. |
+
+The video shows the complete prototype. This repository contains the Tang Mega 60K FPGA project. The phone interface, wrist sensor firmware and desktop visualizer are separate. A serial terminal can supply the commands and test frames below.
+
 ## System overview
 
-The fan can follow a person in the camera view, mirror the pitch and yaw of an external sensor, or respond to manual Bluetooth commands. Verilog logic on the Tang Mega 60K handles video processing, mode selection and all three PWM outputs.
+The OV5640 supplies the video. The Tang Mega 60K isolates skin-colored regions, estimates a target position and maps it to pan and tilt PWM signals. A third PWM output drives the fan speed controller independently.
 
-**Visual tracking works best with one person under steady lighting.** It estimates position from skin-colored pixels without identifying the person. Hands and similarly colored backgrounds can attract the tracker. The banner is a schematic.
+**Tracking works best with one person under steady lighting.** The tracker estimates position without identifying the person. Hands or backgrounds close to skin tone can also attract the tracker.
 
 ```mermaid
 flowchart TD
